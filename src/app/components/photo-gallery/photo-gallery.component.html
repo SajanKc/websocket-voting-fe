@@ -1,0 +1,32 @@
+<div class="gallery-container">
+  <h2>🏆 Photo Contest Gallery</h2>
+  <p><em>All votes update in real time!</em></p>
+
+  <div class="gallery-grid">
+    <div class="photo-card" *ngFor="let photo of photos">
+      <img [src]="photo.imageUrl" [alt]="photo.title" class="photo-image" />
+
+      <div class="photo-info">
+        <h4>{{ photo.title }}</h4>
+        <p>{{ photo.description }}</p>
+        <p><strong>By:</strong> {{ photo.submittedBy }}</p>
+
+        <!-- Live Vote Count -->
+        <div class="vote-section">
+          <span class="vote-count"
+            >👍 <strong>{{ photo.voteCount }}</strong> votes</span
+          >
+
+          <!-- Vote Button -->
+          <button
+            class="vote-btn"
+            (click)="vote(photo.id)"
+            [disabled]="votedPhotos.has(photo.id)"
+          >
+            {{ votedPhotos.has(photo.id) ? "Voted!" : "Vote" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

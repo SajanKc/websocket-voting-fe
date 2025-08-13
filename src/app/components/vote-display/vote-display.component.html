@@ -1,0 +1,15 @@
+<div class="container">
+  <h2>🎯 Real-Time Vote Monitor</h2>
+
+  <div *ngIf="latestUpdate; else noData">
+    <p>
+      <strong>Photo ID:</strong> {{ latestUpdate.submissionId }}<br />
+      <strong>🎉 New Vote Count:</strong> {{ latestUpdate.voteCount }}
+    </p>
+    <hr />
+  </div>
+
+  <ng-template #noData>
+    <p>Waiting for live votes...</p>
+  </ng-template>
+</div>
